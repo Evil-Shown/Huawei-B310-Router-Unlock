@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/banner.svg" alt="Huawei B310s-927 Unlock Toolkit banner" width="100%">
+
 # Huawei B310s-927 — Root Telnet & SIM Unlock Toolkit
 
 ### Unlock any-carrier SIM support on a carrier-locked Huawei B310s-927 — one PowerShell command.
@@ -199,6 +201,8 @@ The personal build (`build/sign/B310-927_OPTIONA_SIGNED_393_v2.bin`, SHA-256 `f4
 ---
 
 ## ⚙️ How It Works
+
+<p align="center"><img src="assets/how-it-works.svg" alt="Verify, Flash, Unlock three-step flow" width="100%"></p>
 
 ```text
 ┌───────────────────────────────┐        ┌──────────────────────────────────────────────┐

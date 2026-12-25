@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="360" rx="20" fill="#0f172a"/>
+  <text x="600" y="50" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">How it works</text>
+
+  <!-- step cards -->
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <g transform="translate(60,90)">
+      <rect width="250" height="200" rx="16" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+      <circle cx="125" cy="45" r="24" fill="#22d3ee"/>
+      <text x="125" y="54" font-size="22" font-weight="800" fill="#0f172a">1</text>
+      <text x="125" y="108" font-size="20" font-weight="700" fill="#ffffff">Verify</text>
+      <text x="125" y="138" font-size="15" fill="#94a3b8">Offline CRC, RSA and</text>
+      <text x="125" y="158" font-size="15" fill="#94a3b8">wrapper checks</text>
+    </g>
+
+    <g transform="translate(475,90)">
+      <rect width="250" height="200" rx="16" fill="#1e293b" stroke="#2f9e44" stroke-width="2"/>
+      <circle cx="125" cy="45" r="24" fill="#2f9e44"/>
+      <text x="125" y="54" font-size="22" font-weight="800" fill="#0f172a">2</text>
+      <text x="125" y="108" font-size="20" font-weight="700" fill="#ffffff">Flash</text>
+      <text x="125" y="138" font-size="15" fill="#94a3b8">One WebUI upload,</text>
+      <text x="125" y="158" font-size="15" fill="#94a3b8">wait for reboot (90)</text>
+    </g>
+
+    <g transform="translate(890,90)">
+      <rect width="250" height="200" rx="16" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+      <circle cx="125" cy="45" r="24" fill="#facc15"/>
+      <text x="125" y="54" font-size="22" font-weight="800" fill="#0f172a">3</text>
+      <text x="125" y="108" font-size="20" font-weight="700" fill="#ffffff">Unlock</text>
+      <text x="125" y="138" font-size="15" fill="#94a3b8">Telnet: back up NV 8268,</text>
+      <text x="125" y="158" font-size="15" fill="#94a3b8">write, read back, reboot</text>
+    </g>
+  </g>
+
+  <!-- arrows -->
+  <path d="M312 190 L468 190" stroke="#22d3ee" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M727 190 L883 190" stroke="#22d3ee" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <text x="600" y="330" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#64748b">Any carrier SIM after reboot · IMEI, serial and MAC unchanged</text>
+</svg>
