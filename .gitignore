@@ -13,3 +13,19 @@ network-backup-ethernet.txt
 # --- Build noise ---
 __pycache__/
 *.pyc
+
+# --- Large vendor / extracted data and local diagnostics: keep local only ---
+unpacked/
+original/
+diagnostics/
+
+# --- Regenerable intermediate / obsolete build candidates (final image is build/sign/B310-927_OPTIONA_SIGNED_393_v2.bin) ---
+build/sign/optiona_*
+build/sign/B310-927_OPTIONA_SIGNED_393.bin
+build/B310-927_HCRC_393_P0D.bin
+build/B310-927_OPTIONA_21.321.03.00.306.bin
+build/B310-927_OPTIONA_21.333_SPOOF.bin
+build/B310-927_ROLLBACK_21.321.03.00.306.bin
+build/B310-927_V1_SPOOF.bin
+build/B310-927_V2_SPOOF_P0D.bin
+build/B310-927_V3_BASE_P0D.bin

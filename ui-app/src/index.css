@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: oklch(0.985 0.002 250);
+  --foreground: oklch(0.2 0.02 255);
+  --card: oklch(1 0 0);
+  --muted-foreground: oklch(0.52 0.02 255);
+  --border: oklch(0.92 0.005 255);
+  --primary: oklch(0.55 0.17 245);
+  --primary-foreground: oklch(0.99 0 0);
+  --good: oklch(0.65 0.17 155);
+  --bad: oklch(0.62 0.21 25);
+}
+.dark {
+  --background: oklch(0.16 0.02 258);
+  --foreground: oklch(0.96 0.005 250);
+  --card: oklch(0.2 0.025 258);
+  --muted-foreground: oklch(0.7 0.02 255);
+  --border: oklch(0.3 0.03 258);
+  --primary: oklch(0.78 0.13 235);
+  --primary-foreground: oklch(0.15 0.02 258);
+  --good: oklch(0.78 0.16 160);
+  --bad: oklch(0.7 0.19 20);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+}
+
+body { background: var(--background); color: var(--foreground); font-family: system-ui, "Segoe UI", sans-serif; }
