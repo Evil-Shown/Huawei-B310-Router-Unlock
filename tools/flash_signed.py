@@ -3,6 +3,11 @@
 
 Usage (run on the PC connected to the router; prompts for the router admin password once, hidden):
     python -I tools/flash_signed.py
+    python -I tools/flash_signed.py --image release\\B310-927_OPTIONA_UNLOCK_21.333.01.00.393.bin --sha256 <sha256>
+
+Options:
+    --image PATH     firmware image to flash (default: the personal Option-A v2 image)
+    --sha256 HEX     expected SHA-256 of that image (default: matches the personal v2 image)
 
 What it does
   1. Verifies the staged image's SHA-256 (aborts if changed).
@@ -246,19 +251,34 @@ def ck_after_reboot(password, last_status):
     return None
 
 
+def _parse_cli():
+    image_path, expected_sha = IMAGE, EXPECTED_SHA256.lower()
+    args = sys.argv[1:]
+    i = 0
+    while i < len(args):
+        if args[i] == "--image" and i + 1 < len(args):
+            image_path = os.path.abspath(args[i + 1]); i += 2
+        elif args[i] == "--sha256" and i + 1 < len(args):
+            expected_sha = args[i + 1].strip().lower(); i += 2
+        else:
+            i += 1
+    return image_path, expected_sha
+
+
 def main():
+    image_path, expected_sha = _parse_cli()
     print("=" * 72)
     print("B310s-927 Option-A signed firmware -- one-shot WebUI local update")
     print("=" * 72)
-    if not os.path.isfile(IMAGE):
-        print("ERROR: image not found:", IMAGE)
+    if not os.path.isfile(image_path):
+        print("ERROR: image not found:", image_path)
         sys.exit(2)
-    with open(IMAGE, "rb") as f:
+    with open(image_path, "rb") as f:
         image_bytes = f.read()
     sha = hashlib.sha256(image_bytes).hexdigest()
-    print(f"Image : {IMAGE}\nSize  : {len(image_bytes):,} bytes\nSHA-256: {sha}")
-    if sha != EXPECTED_SHA256:
-        print(f"ERROR: image SHA-256 does not match expected {EXPECTED_SHA256}. Refusing to flash.")
+    print(f"Image : {image_path}\nSize  : {len(image_bytes):,} bytes\nSHA-256: {sha}")
+    if sha != expected_sha:
+        print(f"ERROR: image SHA-256 does not match expected {expected_sha}. Refusing to flash.")
         sys.exit(2)
 
     password = os.environ.get("B310_ADMIN_PW") or getpass.getpass("Router admin password (input hidden): ")
@@ -300,7 +320,7 @@ def main():
 
     print("[4/6] Uploading ONCE (this can take 1-3 minutes; do NOT unplug power)...")
     try:
-        st, text = upload_once(cookie, IMAGE)
+        st, text = upload_once(cookie, image_path)
     except Exception as e:
         print(f"ERROR during upload: {type(e).__name__}: {e}")
         print("No retry is attempted. Check the router before doing anything else.")
@@ -356,8 +376,12 @@ def main():
     if final_status in ("90", "100") or (telnet_open and info.get("SoftwareVersion", "").startswith("21.321")):
         print("FLASH SUCCEEDED (status 90/100 or new 21.321 image + telnet up).")
         cred = os.path.join(ROOT, "build", "sign", "FLASH_CREDENTIALS.txt")
-        print(f"Telnet credentials are in: {cred}")
-        print("NEXT STEP: run  python -I tools\\nv_unlock.py  (it will back up NV 8268 first).")
+        if os.path.isfile(cred) and "B310-927_OPTIONA_SIGNED_393_v2" in os.path.basename(image_path):
+            print(f"Telnet credentials are in: {cred}")
+        else:
+            print("Telnet login: root / changeme-b310  (default password of the public release image)")
+        print("NEXT STEP: run  python -I tools\\nv_unlock.py --reboot  (it will back up NV 8268 first;"
+              " type UNLOCK to write and REBOOT when asked).")
         sys.exit(0)
     elif final_status in ("70", "80"):
         print("FLASH REJECTED AFTER REBOOT (OnlineUpdateStatus=%s). The device stayed on its previous "
