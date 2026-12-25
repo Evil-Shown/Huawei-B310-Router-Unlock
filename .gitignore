@@ -1,0 +1,15 @@
+# --- Secrets / live credentials / personal data: NEVER publish ---
+# RSA private signing keys
+keys/private.key
+tools/signkit/private.key
+# Plaintext live router root password + live shadow hash
+build/sign/FLASH_CREDENTIALS.txt
+mod/optiona_shadow
+# Full NVRAM backup (contains passwords/secrets)
+backup/nvram_backup_*.bak
+# Personal network capture (hostname, MACs, public IPv6)
+network-backup-ethernet.txt
+
+# --- Build noise ---
+__pycache__/
+*.pyc

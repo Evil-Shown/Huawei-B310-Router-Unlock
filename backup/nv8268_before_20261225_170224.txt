@@ -1,0 +1,2 @@
+$ /system/xbin/atc at^nvrdex=8268,0,12
+sh: /system/xbin/atc: can't execute: Permission denied

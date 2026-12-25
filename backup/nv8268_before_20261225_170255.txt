@@ -1,0 +1,3 @@
+$ /tmp/atc at^nvrdex=8268,0,12
+Waiting for response...                         
+ERROR

@@ -1,0 +1,5 @@
+$ AT^NVRDEX=8268,0,12
+Waiting for response...                         
+^NVRDEX: 8268,0,12,01 00 00 00 01 00 00 00 04 00 00 00
+
+OK

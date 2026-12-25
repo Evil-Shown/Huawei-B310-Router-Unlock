@@ -1,0 +1,5 @@
+$ /tmp/atc at^nvrdex=8268,0,12
+Waiting for response...                         
+^NVRDEX: 8268,0,12,01 00 00 00 02 00 00 00 0A 00 00 00
+
+OK
